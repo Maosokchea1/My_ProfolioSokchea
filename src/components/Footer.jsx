@@ -41,19 +41,19 @@ const Footer = ({ t, isDarkMode, lang }) => {
     {
       name: 'Telegram',
       url: 'https://t.me/sokcheamoa',
-      iconColor: isDarkMode ? 'text-sky-400' : 'text-[#229ED9]',
+      badgeBg: 'bg-sky-600 text-white',
       hoverBorder: isDarkMode ? 'hover:border-sky-500/50' : 'hover:border-sky-300',
     },
     {
       name: 'GitHub',
       url: 'https://github.com/sokcheamoa',
-      iconColor: isDarkMode ? 'text-zinc-100' : 'text-zinc-900',
+      badgeBg: 'bg-zinc-800 text-white',
       hoverBorder: isDarkMode ? 'hover:border-zinc-600' : 'hover:border-zinc-400',
     },
     {
       name: 'Facebook',
       url: 'https://www.facebook.com/share/1LY2EmEAp7/?mibextid=wwXIfr',
-      iconColor: isDarkMode ? 'text-blue-400' : 'text-[#1877F2]',
+      badgeBg: 'bg-blue-600 text-white',
       hoverBorder: isDarkMode ? 'hover:border-blue-500/50' : 'hover:border-blue-300',
     },
   ];
@@ -64,7 +64,7 @@ const Footer = ({ t, isDarkMode, lang }) => {
 
   return (
     <footer
-      className={`relative border-t transition-colors duration-300 ${fontClass} ${
+      className={`relative border-t transition-colors duration-200 ${fontClass} ${
         isDarkMode
           ? 'bg-[#09090b] border-zinc-800/80 text-zinc-400'
           : 'bg-zinc-50 border-zinc-200/90 text-zinc-600'
@@ -118,16 +118,17 @@ const Footer = ({ t, isDarkMode, lang }) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.name}
-                  className={`group inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${social.hoverBorder} ${
+                  className={`inline-flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-xl border text-xs font-medium transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${social.hoverBorder} ${
                     isDarkMode
                       ? 'bg-zinc-900/80 border-zinc-800 text-zinc-300 hover:text-white hover:bg-zinc-800/90'
                       : 'bg-white border-zinc-200/90 text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100/80 shadow-2xs'
                   }`}
                 >
-                  <SocialIcon
-                    name={social.name}
-                    className={`w-4 h-4 shrink-0 transition-transform duration-150 group-hover:scale-110 ${social.iconColor}`}
-                  />
+                  <span
+                    className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 shadow-xs ${social.badgeBg}`}
+                  >
+                    <SocialIcon name={social.name} className="w-3.5 h-3.5 text-white" />
+                  </span>
                   <span>{social.name}</span>
                 </a>
               ))}
@@ -137,24 +138,26 @@ const Footer = ({ t, isDarkMode, lang }) => {
                 onClick={scrollToTop}
                 aria-label={isKhmer ? 'ឡើងទៅលើបំផុត' : 'Back to top'}
                 title={isKhmer ? 'ឡើងទៅលើបំផុត' : 'Back to top'}
-                className={`inline-flex items-center justify-center w-8 h-8 rounded-lg border transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                className={`inline-flex items-center justify-center w-9 h-9 rounded-xl border transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                   isDarkMode
-                    ? 'bg-zinc-900/80 border-zinc-800 text-zinc-400 hover:text-white hover:border-zinc-700 hover:bg-zinc-800/90'
-                    : 'bg-white border-zinc-200/90 text-zinc-600 hover:text-zinc-900 hover:border-zinc-300 hover:bg-zinc-100/80 shadow-2xs'
+                    ? 'bg-zinc-900/80 border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 hover:bg-zinc-800/90'
+                    : 'bg-white border-zinc-200/90 text-zinc-700 hover:text-zinc-900 hover:border-zinc-300 hover:bg-zinc-100/80 shadow-2xs'
                 }`}
               >
-                <svg
-                  className="w-4 h-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m18 15-6-6-6 6" />
-                </svg>
+                <span className="w-6 h-6 rounded-lg bg-primary text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <svg
+                    className="w-3.5 h-3.5 text-white"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m18 15-6-6-6 6" />
+                  </svg>
+                </span>
               </button>
             </div>
           </div>

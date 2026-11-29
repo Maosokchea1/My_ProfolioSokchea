@@ -6,6 +6,7 @@ import Header from './components/Header';
 import Home from './components/Home';
 import Footer from './components/Footer';
 import BottomNav from './components/BottomNav';
+import AiAssistant from './components/AiAssistant';
 
 // Sections
 import About from './sections/About';
@@ -100,12 +101,12 @@ function App() {
 
       <Footer t={t} isDarkMode={isDarkMode} lang={lang} />
 
-      {/* Clean Scroll-to-Top Button with Primary Activation */}
+      {/* Clean Scroll-to-Top Button stacked above AI Assistant */}
       {showScrollTop && (
         <button
           onClick={scrollToTop}
           aria-label="Scroll to top"
-          className={`fixed bottom-24 lg:bottom-8 right-6 z-40 p-3 rounded-full border cursor-pointer select-none transform transition-all duration-150 hover:scale-105 hover:border-primary hover:text-primary active:scale-90 active:border-primary active:bg-primary active:text-white active:ring-4 active:ring-primary/30 ${
+          className={`fixed bottom-40 lg:bottom-24 right-6 z-40 p-3 rounded-full border cursor-pointer select-none transform transition-all duration-150 hover:scale-105 hover:border-primary hover:text-primary active:scale-90 active:border-primary active:bg-primary active:text-white active:ring-4 active:ring-primary/30 ${
             isDarkMode 
               ? 'bg-zinc-900 border-zinc-800 text-zinc-300 shadow-md' 
               : 'bg-white border-zinc-200 text-zinc-700 shadow-sm'
@@ -116,6 +117,9 @@ function App() {
           </svg>
         </button>
       )}
+
+      {/* Floating AI Assistant */}
+      <AiAssistant lang={lang} isDarkMode={isDarkMode} />
 
       {/* Bottom Nav for Mobile */}
       <BottomNav t={t} isDarkMode={isDarkMode} lang={lang} />

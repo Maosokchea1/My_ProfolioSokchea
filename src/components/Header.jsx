@@ -53,13 +53,9 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
   }, []);
 
   /* =========================================================
-     ⭐ ONE Professional Icon System — Lucide (inline SVG)
-     • stroke-width="2"  • stroke-linecap="round"
-     • stroke-linejoin="round"  • viewBox="0 0 24 24"
-     All icons 100% consistent in style & visual weight.
+     ⭐ Static Clean Icons with Solid Color Badges & White Icon
      ========================================================= */
 
-  // --- Shared props ---
   const iconProps = {
     viewBox: '0 0 24 24',
     fill: 'none',
@@ -69,32 +65,98 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
     strokeLinejoin: 'round',
   };
 
-  // --- Theme Icon (Sun / Moon) ---
+  // --- Theme Icon (Solid Badge + White Icon) ---
   const ThemeIcon = ({ dark }) =>
     dark ? (
-      <svg {...iconProps} className="w-5 h-5">
-        <circle cx="12" cy="12" r="4" />
-        <path d="M12 2v2" />
-        <path d="M12 20v2" />
-        <path d="m4.93 4.93 1.41 1.41" />
-        <path d="m17.66 17.66 1.41 1.41" />
-        <path d="M2 12h2" />
-        <path d="M20 12h2" />
-        <path d="m6.34 17.66-1.41 1.41" />
-        <path d="m19.07 4.93-1.41 1.41" />
-      </svg>
+      <span className="w-7 h-7 rounded-lg bg-amber-500 text-white flex items-center justify-center shadow-xs">
+        <svg {...iconProps} className="w-[17px] h-[17px]">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+      </span>
     ) : (
-      <svg {...iconProps} className="w-5 h-5">
-        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-      </svg>
+      <span className="w-7 h-7 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-xs">
+        <svg {...iconProps} className="w-[17px] h-[17px]">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </span>
     );
 
-  // --- Navigation Icon (single unified set) ---
-  const getNavLinkIcon = (href, isActive) => {
+  // --- Solid Badge Color Palette per Section ---
+  const getNavColorStyles = (href) => {
+    const palette = {
+      '#home': {
+        badgeBg: 'bg-sky-600 text-white',
+        activeNav: isDarkMode
+          ? 'border-sky-500/40 bg-sky-500/10 text-sky-400'
+          : 'border-sky-500/35 bg-sky-500/10 text-sky-700',
+      },
+      '#about': {
+        badgeBg: 'bg-violet-600 text-white',
+        activeNav: isDarkMode
+          ? 'border-violet-500/40 bg-violet-500/10 text-violet-400'
+          : 'border-violet-500/35 bg-violet-500/10 text-violet-700',
+      },
+      '#skills': {
+        badgeBg: 'bg-emerald-600 text-white',
+        activeNav: isDarkMode
+          ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400'
+          : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700',
+      },
+      '#projects': {
+        badgeBg: 'bg-amber-600 text-white',
+        activeNav: isDarkMode
+          ? 'border-amber-500/40 bg-amber-500/10 text-amber-400'
+          : 'border-amber-500/35 bg-amber-500/10 text-amber-700',
+      },
+      '#experience': {
+        badgeBg: 'bg-cyan-600 text-white',
+        activeNav: isDarkMode
+          ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-400'
+          : 'border-cyan-500/35 bg-cyan-500/10 text-cyan-700',
+      },
+      '#education': {
+        badgeBg: 'bg-cyan-600 text-white',
+        activeNav: isDarkMode
+          ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-400'
+          : 'border-cyan-500/35 bg-cyan-500/10 text-cyan-700',
+      },
+      '#education-experience': {
+        badgeBg: 'bg-cyan-600 text-white',
+        activeNav: isDarkMode
+          ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-400'
+          : 'border-cyan-500/35 bg-cyan-500/10 text-cyan-700',
+      },
+      '#contact': {
+        badgeBg: 'bg-rose-600 text-white',
+        activeNav: isDarkMode
+          ? 'border-rose-500/40 bg-rose-500/10 text-rose-400'
+          : 'border-rose-500/35 bg-rose-500/10 text-rose-700',
+      },
+    };
+
+    return (
+      palette[href] || {
+        badgeBg: 'bg-primary text-white',
+        activeNav: 'border-primary/40 bg-primary/10 text-primary',
+      }
+    );
+  };
+
+  // --- Static Navigation Icon (White Icon on Colored Badge) ---
+  const getNavLinkIcon = (href) => {
     let icon = null;
+    const style = getNavColorStyles(href);
 
     switch (href) {
-      case '#home': // Lucide: House
+      case '#home':
         icon = (
           <>
             <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
@@ -103,7 +165,7 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
         );
         break;
 
-      case '#about': // Lucide: User
+      case '#about':
         icon = (
           <>
             <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
@@ -112,7 +174,7 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
         );
         break;
 
-      case '#skills': // Lucide: Code-2
+      case '#skills':
         icon = (
           <>
             <path d="m18 16 4-4-4-4" />
@@ -122,7 +184,7 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
         );
         break;
 
-      case '#projects': // Lucide: Folder
+      case '#projects':
         icon = (
           <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
         );
@@ -130,7 +192,7 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
 
       case '#experience':
       case '#education':
-      case '#education-experience': // Lucide: Briefcase
+      case '#education-experience':
         icon = (
           <>
             <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
@@ -139,7 +201,7 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
         );
         break;
 
-      case '#contact': // Lucide: Mail
+      case '#contact':
         icon = (
           <>
             <rect width="20" height="16" x="2" y="4" rx="2" />
@@ -148,7 +210,7 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
         );
         break;
 
-      default: // Lucide: Info
+      default:
         icon = (
           <>
             <circle cx="12" cy="12" r="10" />
@@ -160,15 +222,9 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
 
     return (
       <span
-        className={`flex items-center justify-center transition-colors duration-200 ${
-          isActive
-            ? 'text-primary'
-            : isDarkMode
-            ? 'text-zinc-400 group-hover:text-primary'
-            : 'text-zinc-500 group-hover:text-primary'
-        }`}
+        className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 shadow-xs ${style.badgeBg}`}
       >
-        <svg {...iconProps} className="w-[18px] h-[18px]">
+        <svg {...iconProps} className="w-[16px] h-[16px] text-white">
           {icon}
         </svg>
       </span>
@@ -190,35 +246,36 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          
           {/* Logo */}
           <div className="flex-shrink-0">
             <a
               href="#home"
-              className="text-2xl sm:text-3xl font-extrabold tracking-tight inline-block cursor-pointer select-none transform active:scale-95 transition-all duration-150"
+              className="text-2xl sm:text-3xl font-extrabold tracking-tight inline-block cursor-pointer select-none"
             >
               PORTFOLIO<span className="text-primary">.</span>
             </a>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-2" aria-label="Main Navigation">
+          <nav className="hidden lg:flex items-center space-x-1 xl:space-x-1.5" aria-label="Main Navigation">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href;
+              const style = getNavColorStyles(link.href);
+
               return (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={() => setActiveSection(link.href)}
-                  className={`group flex items-center gap-2 text-[15px] font-semibold px-4 py-2.5 rounded-xl cursor-pointer select-none transform active:scale-95 transition-all duration-150 ${
+                  className={`flex items-center gap-2.5 text-[15px] font-semibold px-3.5 py-2 rounded-xl border cursor-pointer select-none transition-colors duration-200 ${
                     isActive
-                      ? 'text-primary bg-primary/10 border border-primary/30 shadow-xs'
+                      ? `${style.activeNav} shadow-xs`
                       : isDarkMode
-                      ? 'text-zinc-300 hover:text-primary hover:bg-zinc-800/60'
-                      : 'text-zinc-700 hover:text-primary hover:bg-zinc-100'
+                      ? 'border-transparent text-zinc-300 hover:text-white hover:bg-zinc-800/70'
+                      : 'border-transparent text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100'
                   }`}
                 >
-                  {getNavLinkIcon(link.href, isActive)}
+                  {getNavLinkIcon(link.href)}
                   <span>{link.name}</span>
                 </a>
               );
@@ -230,10 +287,10 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
             <button
               onClick={toggleTheme}
               type="button"
-              className={`flex items-center justify-center p-2.5 rounded-xl border cursor-pointer select-none transform active:scale-90 hover:border-primary hover:text-primary transition-all duration-150 ${
+              className={`flex items-center justify-center p-1.5 rounded-xl border cursor-pointer select-none transition-colors duration-200 ${
                 isDarkMode
-                  ? 'border-zinc-800 bg-zinc-900 text-zinc-300'
-                  : 'border-zinc-200 bg-zinc-50 text-zinc-700'
+                  ? 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700'
+                  : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300'
               }`}
               aria-label="Toggle theme"
             >
@@ -243,17 +300,17 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
             <button
               onClick={toggleLanguage}
               type="button"
-              className={`flex items-center gap-2 text-sm font-semibold px-3.5 py-2.5 rounded-xl border cursor-pointer select-none transform active:scale-90 hover:border-primary hover:text-primary transition-all duration-150 ${
+              className={`flex items-center gap-2 text-sm font-semibold px-3.5 py-2 rounded-xl border cursor-pointer select-none transition-colors duration-200 ${
                 isDarkMode
-                  ? 'border-zinc-800 bg-zinc-900 text-zinc-300'
-                  : 'border-zinc-200 bg-zinc-50 text-zinc-700'
+                  ? 'border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700'
+                  : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-zinc-300'
               }`}
               aria-label="Toggle language"
             >
               <img
                 src={getFlagUrl(lang)}
                 alt={`${lang} flag`}
-                className="w-5 h-3.5 object-cover rounded-xs"
+                className="w-5 h-3.5 object-cover rounded-xs ring-1 ring-black/10"
               />
               <span>{lang}</span>
             </button>
@@ -264,8 +321,10 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
             <button
               onClick={toggleTheme}
               type="button"
-              className={`p-2.5 rounded-xl border cursor-pointer select-none transform active:scale-90 hover:border-primary transition-all duration-150 ${
-                isDarkMode ? 'border-zinc-800 bg-zinc-900 text-zinc-300' : 'border-zinc-200 bg-zinc-50 text-zinc-700'
+              className={`p-1.5 rounded-xl border cursor-pointer select-none transition-colors duration-200 ${
+                isDarkMode
+                  ? 'border-zinc-800 bg-zinc-900 text-zinc-300'
+                  : 'border-zinc-200 bg-zinc-50 text-zinc-700'
               }`}
               aria-label="Toggle theme"
             >
@@ -275,43 +334,53 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
             <button
               onClick={toggleLanguage}
               type="button"
-              className={`flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl border cursor-pointer select-none transform active:scale-90 hover:border-primary transition-all duration-150 ${
-                isDarkMode ? 'border-zinc-800 bg-zinc-900 text-zinc-300' : 'border-zinc-200 bg-zinc-50 text-zinc-700'
+              className={`flex items-center gap-1.5 text-xs font-semibold px-3 py-2 rounded-xl border cursor-pointer select-none transition-colors duration-200 ${
+                isDarkMode
+                  ? 'border-zinc-800 bg-zinc-900 text-zinc-300'
+                  : 'border-zinc-200 bg-zinc-50 text-zinc-700'
               }`}
               aria-label="Toggle language"
             >
               <img
                 src={getFlagUrl(lang)}
                 alt={`${lang} flag`}
-                className="w-4.5 h-3 object-cover rounded-xs"
+                className="w-4.5 h-3 object-cover rounded-xs ring-1 ring-black/10"
               />
               <span>{lang === 'English' ? 'EN' : 'ខ្មែរ'}</span>
             </button>
 
-            {/* Mobile Hamburger / Close — Lucide Menu & X */}
+            {/* Mobile Hamburger / Close */}
             <button
               onClick={() => setIsOpen(!isOpen)}
               type="button"
               aria-expanded={isOpen}
-              className={`p-2.5 rounded-xl border cursor-pointer select-none transform active:scale-90 hover:border-primary transition-all duration-150 ${
-                isDarkMode ? 'border-zinc-800 bg-zinc-900 text-zinc-300' : 'border-zinc-200 bg-zinc-50 text-zinc-700'
+              className={`p-1.5 rounded-xl border cursor-pointer select-none transition-colors duration-200 ${
+                isDarkMode
+                  ? 'border-zinc-800 bg-zinc-900 text-zinc-300'
+                  : 'border-zinc-200 bg-zinc-50 text-zinc-700'
               }`}
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
             >
-              <svg {...iconProps} className="w-[18px] h-[18px]">
-                {isOpen ? (
-                  <>
-                    <path d="M18 6 6 18" />
-                    <path d="m6 6 12 12" />
-                  </>
-                ) : (
-                  <>
-                    <line x1="4" x2="20" y1="6" y2="6" />
-                    <line x1="4" x2="20" y1="12" y2="12" />
-                    <line x1="4" x2="20" y1="18" y2="18" />
-                  </>
-                )}
-              </svg>
+              <span
+                className={`w-7 h-7 rounded-lg flex items-center justify-center text-white shadow-xs ${
+                  isOpen ? 'bg-rose-600' : 'bg-sky-600'
+                }`}
+              >
+                <svg {...iconProps} className="w-[17px] h-[17px] text-white">
+                  {isOpen ? (
+                    <>
+                      <path d="M18 6 6 18" />
+                      <path d="m6 6 12 12" />
+                    </>
+                  ) : (
+                    <>
+                      <line x1="4" x2="20" y1="6" y2="6" />
+                      <line x1="4" x2="20" y1="12" y2="12" />
+                      <line x1="4" x2="20" y1="18" y2="18" />
+                    </>
+                  )}
+                </svg>
+              </span>
             </button>
           </div>
         </div>
@@ -320,12 +389,14 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
       {/* Mobile Menu Dropdown */}
       {isOpen && (
         <div
-          className={`lg:hidden border-b px-4 py-4 space-y-1.5 animate-in fade-in slide-in-from-top-2 duration-150 ${
+          className={`lg:hidden border-b px-4 py-4 space-y-1.5 ${
             isDarkMode ? 'bg-[#0c0c0e] border-zinc-800' : 'bg-white border-zinc-200'
           }`}
         >
           {navLinks.map((link) => {
             const isActive = activeSection === link.href;
+            const style = getNavColorStyles(link.href);
+
             return (
               <a
                 key={link.name}
@@ -334,15 +405,15 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
                   setActiveSection(link.href);
                   setIsOpen(false);
                 }}
-                className={`flex items-center gap-3 font-semibold text-[15.5px] py-3.5 px-4 rounded-xl cursor-pointer transform active:scale-95 transition-all duration-150 ${
+                className={`flex items-center gap-3 font-semibold text-[15.5px] py-3 px-4 rounded-xl border cursor-pointer transition-colors duration-200 ${
                   isActive
-                    ? 'text-primary bg-primary/10 border border-primary/30 font-bold'
+                    ? `${style.activeNav} font-bold`
                     : isDarkMode
-                    ? 'text-zinc-300 hover:text-primary hover:bg-zinc-800'
-                    : 'text-zinc-700 hover:text-primary hover:bg-zinc-100'
+                    ? 'border-transparent text-zinc-300 hover:text-white hover:bg-zinc-800'
+                    : 'border-transparent text-zinc-700 hover:text-zinc-950 hover:bg-zinc-100'
                 }`}
               >
-                {getNavLinkIcon(link.href, isActive)}
+                {getNavLinkIcon(link.href)}
                 <span>{link.name}</span>
               </a>
             );
