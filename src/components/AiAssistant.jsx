@@ -1,37 +1,46 @@
 import React, { useState, useRef, useEffect } from 'react';
 
-const CloseIcon = ({ className = 'w-4 h-4' }) => (
-  <svg className={className} fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M18 6 6 18M6 6l12 12" />
+const iconProps = {
+  viewBox: '0 0 24 24',
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+};
+
+const CloseIcon = ({ className = 'w-4 h-4 text-white' }) => (
+  <svg {...iconProps} className={className} aria-hidden="true">
+    <path d="M18 6 6 18" />
+    <path d="m6 6 12 12" />
   </svg>
 );
 
-const SendIcon = ({ className = 'w-4 h-4' }) => (
-  <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z" />
+const SendIcon = ({ className = 'w-4 h-4 text-white' }) => (
+  <svg {...iconProps} className={className} aria-hidden="true">
+    <path d="m22 2-7 20-4-9-9-4Z" />
+    <path d="M22 2 11 13" />
   </svg>
 );
 
-const UserIcon = ({ className = 'w-3.5 h-3.5' }) => (
-  <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+const UserIcon = ({ className = 'w-3.5 h-3.5 text-white' }) => (
+  <svg {...iconProps} className={className} aria-hidden="true">
+    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
     <circle cx="12" cy="7" r="4" />
   </svg>
 );
 
-const LoaderIcon = ({ className = 'w-3.5 h-3.5 animate-spin' }) => (
-  <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 1 1-6.219-8.56" />
+const LoaderIcon = ({ className = 'w-3.5 h-3.5 text-white animate-spin' }) => (
+  <svg {...iconProps} className={className} aria-hidden="true">
+    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
   </svg>
 );
 
-const TrashIcon = ({ className = 'w-3.5 h-3.5' }) => (
-  <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-    <path
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14z"
-    />
+const TrashIcon = ({ className = 'w-3.5 h-3.5 text-white' }) => (
+  <svg {...iconProps} className={className} aria-hidden="true">
+    <path d="M3 6h18" />
+    <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+    <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
   </svg>
 );
 
@@ -40,9 +49,9 @@ const TrashIcon = ({ className = 'w-3.5 h-3.5' }) => (
  */
 const AiAvatar = ({ size = 'md', isDarkMode = false }) => {
   const sizeClasses = {
-    sm: 'w-8 h-8 rounded-full',
-    md: 'w-10 h-10 rounded-2xl',
-    lg: 'w-12 h-12 rounded-2xl'
+    sm: 'w-8 h-8 rounded-xl',
+    md: 'w-10 h-10 rounded-xl',
+    lg: 'w-12 h-12 rounded-2xl',
   };
 
   return (
@@ -89,25 +98,16 @@ const AiAvatar = ({ size = 'md', isDarkMode = false }) => {
         }
       `}</style>
 
-      {/* Outer subtle pulse ring */}
-      <span
-        className={`absolute inset-0 rounded-full opacity-35 animate-ping ${
-          isDarkMode ? 'bg-cyan-400' : 'bg-sky-300'
-        }`}
-        style={{ animationDuration: '2.8s' }}
-      />
-
       <div
-        className={`relative w-full h-full overflow-hidden flex items-center justify-center ${
+        className={`relative w-full h-full overflow-hidden flex items-center justify-center shadow-xs ${
           sizeClasses[size] || sizeClasses.md
         } ${
           isDarkMode
-            ? 'bg-gradient-to-br from-indigo-500 via-primary to-cyan-500 shadow-md shadow-primary/30'
-            : 'bg-gradient-to-br from-blue-600 via-primary to-sky-400 shadow-md shadow-primary/25'
+            ? 'bg-gradient-to-br from-indigo-600 via-primary to-cyan-600'
+            : 'bg-gradient-to-br from-blue-600 via-primary to-sky-500'
         }`}
       >
         <svg viewBox="0 0 64 64" className="w-full h-full ai-head-anim" fill="none">
-          {/* Soft background glow */}
           <circle cx="32" cy="32" r="28" fill="white" fillOpacity="0.14" />
 
           {/* Antenna */}
@@ -188,7 +188,7 @@ const AiAssistant = ({ lang, isDarkMode }) => {
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
 
-  const isKhmer = lang === 'ភាសាខ្មែរ';
+  const isKhmer = lang === 'ភាសាខ្មែរ' || lang === 'Khmer' || lang === 'km';
 
   const content = {
     km: {
@@ -202,8 +202,8 @@ const AiAssistant = ({ lang, isDarkMode }) => {
       suggestions: [
         'តើគាត់មានជំនាញ និងបច្ចេកវិទ្យាអ្វីខ្លះ?',
         'បង្ហាញគម្រោងលេចធ្លោ និងប្រព័ន្ធដែលគាត់បានសាងសង់',
-        'តើគាត់ផ្តោតលើផ្នែកណាជាចម្បង និងទាក់ទងតាមណា?'
-      ]
+        'តើគាត់ផ្តោតលើផ្នែកណាជាចម្បង និងទាក់ទងតាមណា?',
+      ],
     },
     en: {
       title: "Mao Sokchea's AI Assistant",
@@ -216,16 +216,14 @@ const AiAssistant = ({ lang, isDarkMode }) => {
       suggestions: [
         'What are his core skills and tech stack?',
         'Tell me about his major projects & systems',
-        'What is his focus & how can I contact him?'
-      ]
-    }
+        'What is his focus & how can I contact him?',
+      ],
+    },
   };
 
   const t = isKhmer ? content.km : content.en;
 
-  const [messages, setMessages] = useState([
-    { role: 'assistant', text: t.welcome }
-  ]);
+  const [messages, setMessages] = useState([{ role: 'assistant', text: t.welcome }]);
 
   useEffect(() => {
     setMessages([{ role: 'assistant', text: t.welcome }]);
@@ -288,7 +286,7 @@ const AiAssistant = ({ lang, isDarkMode }) => {
     setIsLoading(true);
 
     try {
-      await new Promise((r) => setTimeout(r, 500));
+      await new Promise((r) => setTimeout(r, 450));
       const reply = getLocalReply(textToSend);
       setMessages((prev) => [...prev, { role: 'assistant', text: reply }]);
     } finally {
@@ -308,7 +306,7 @@ const AiAssistant = ({ lang, isDarkMode }) => {
     >
       {isOpen && (
         <div
-          className={`mb-3 w-[21rem] sm:w-[25rem] rounded-2xl border shadow-2xl overflow-hidden flex flex-col transition-all duration-200 ${
+          className={`mb-3 w-[21rem] sm:w-[25rem] rounded-2xl border shadow-2xl overflow-hidden flex flex-col transition-colors duration-200 ${
             isDarkMode
               ? 'bg-[#121215] border-zinc-800 text-zinc-100'
               : 'bg-white border-zinc-200 text-zinc-900'
@@ -326,29 +324,29 @@ const AiAssistant = ({ lang, isDarkMode }) => {
                   {t.subtitle}
                 </p>
                 <span className="inline-flex items-center gap-1.5 text-[10px] text-emerald-200 mt-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
-                  {t.statusBadge}
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-300" />
+                  <span>{t.statusBadge}</span>
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-1 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={handleClearChat}
                 title={t.clearChat}
                 aria-label={t.clearChat}
-                className="p-1.5 rounded-lg hover:bg-white/15 transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-lg bg-rose-600 hover:bg-rose-700 text-white flex items-center justify-center transition-colors cursor-pointer shadow-xs"
               >
-                <TrashIcon className="w-3.5 h-3.5" />
+                <TrashIcon className="w-3.5 h-3.5 text-white" />
               </button>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-white/15 transition-colors cursor-pointer"
+                className="w-7 h-7 rounded-lg bg-zinc-900/40 hover:bg-zinc-900/60 text-white flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close AI Assistant"
               >
-                <CloseIcon className="w-4 h-4" />
+                <CloseIcon className="w-4 h-4 text-white" />
               </button>
             </div>
           </div>
@@ -367,8 +365,8 @@ const AiAssistant = ({ lang, isDarkMode }) => {
                 }`}
               >
                 {msg.role === 'user' ? (
-                  <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 bg-primary text-white mt-0.5">
-                    <UserIcon className="w-3.5 h-3.5" />
+                  <div className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 bg-indigo-600 text-white mt-0.5 shadow-xs">
+                    <UserIcon className="w-3.5 h-3.5 text-white" />
                   </div>
                 ) : (
                   <div className="mt-0.5">
@@ -382,7 +380,7 @@ const AiAssistant = ({ lang, isDarkMode }) => {
                       ? 'bg-primary text-white rounded-tr-sm'
                       : isDarkMode
                       ? 'bg-zinc-900 text-zinc-200 border border-zinc-800 rounded-tl-sm'
-                      : 'bg-white text-zinc-700 border border-zinc-200 rounded-tl-sm shadow-sm'
+                      : 'bg-white text-zinc-700 border border-zinc-200 rounded-tl-sm shadow-2xs'
                   }`}
                 >
                   {msg.text}
@@ -392,7 +390,9 @@ const AiAssistant = ({ lang, isDarkMode }) => {
 
             {isLoading && (
               <div className="flex items-center gap-2 text-zinc-400 text-xs pl-10">
-                <LoaderIcon className="w-3.5 h-3.5 animate-spin text-primary" />
+                <span className="w-6 h-6 rounded-lg bg-primary text-white flex items-center justify-center shrink-0">
+                  <LoaderIcon className="w-3.5 h-3.5 text-white animate-spin" />
+                </span>
                 <span>
                   {isKhmer
                     ? 'ជំនួយការ AI កំពុងរៀបចំចម្លើយលម្អិត...'
@@ -453,10 +453,10 @@ const AiAssistant = ({ lang, isDarkMode }) => {
             <button
               type="submit"
               disabled={!input.trim() || isLoading}
-              className="p-2.5 rounded-xl bg-primary hover:opacity-90 disabled:opacity-40 text-white transition-opacity cursor-pointer"
+              className="w-10 h-10 rounded-xl bg-primary hover:opacity-90 disabled:opacity-40 text-white flex items-center justify-center transition-opacity cursor-pointer shrink-0 shadow-xs"
               aria-label="Send message"
             >
-              <SendIcon className="w-4 h-4" />
+              <SendIcon className="w-4 h-4 text-white" />
             </button>
           </form>
         </div>
@@ -466,16 +466,16 @@ const AiAssistant = ({ lang, isDarkMode }) => {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="ml-auto flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-primary hover:opacity-95 text-white shadow-lg shadow-primary/30 transition-all duration-150 hover:scale-105 active:scale-95 cursor-pointer select-none"
+        className="ml-auto flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full bg-primary hover:opacity-95 text-white shadow-lg shadow-primary/30 transition-opacity duration-150 cursor-pointer select-none"
       >
         {isOpen ? (
-          <span className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
-            <CloseIcon className="w-4 h-4" />
+          <span className="w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0">
+            <CloseIcon className="w-4 h-4 text-white" />
           </span>
         ) : (
           <AiAvatar size="sm" isDarkMode={isDarkMode} />
         )}
-        <span className="text-xs sm:text-sm font-medium">
+        <span className="text-xs sm:text-sm font-medium text-white">
           {isOpen ? (isKhmer ? 'បិទជំនួយការ' : 'Close Assistant') : 'AI Assistant'}
         </span>
       </button>
