@@ -4,24 +4,47 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('#home');
 
+  const isKhmer = lang === 'ភាសាខ្មែរ' || lang === 'Khmer' || lang === 'km';
+  const currentFontClass = isKhmer ? 'font-khmer' : 'font-sans';
+
   const navHrefs = {
     home: '#home',
     about: '#about',
     skills: '#skills',
+    services: '#services',
     projects: '#projects',
     education: '#experience',
     contact: '#contact',
   };
 
-  const navLinks = Array.isArray(t?.nav)
+  // រៀបចំបញ្ជី Navigation និងធានាថាមាន Services បើក្នុង t.nav មិនទាន់បានដាក់
+  const rawNavLinks = Array.isArray(t?.nav)
     ? t.nav
     : Object.entries(t?.nav || {}).map(([key, name]) => ({
         name,
         href: navHrefs[key] || `#${key}`,
       }));
 
-  const isKhmer = lang === 'ភាសាខ្មែរ' || lang === 'Khmer' || lang === 'km';
-  const currentFontClass = isKhmer ? 'font-khmer' : 'font-sans';
+  const hasServices = rawNavLinks.some(
+    (link) => link.href === '#services' || link.href === '#service'
+  );
+
+  const navLinks = hasServices
+    ? rawNavLinks
+    : (() => {
+        const list = [...rawNavLinks];
+        const serviceItem = {
+          name: isKhmer ? 'សេវាកម្ម' : 'Services',
+          href: '#services',
+        };
+        const skillsIndex = list.findIndex((item) => item.href === '#skills');
+        if (skillsIndex !== -1) {
+          list.splice(skillsIndex + 1, 0, serviceItem);
+        } else {
+          list.push(serviceItem);
+        }
+        return list;
+      })();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -110,6 +133,18 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
           ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400'
           : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700',
       },
+      '#services': {
+        badgeBg: 'bg-indigo-600 text-white',
+        activeNav: isDarkMode
+          ? 'border-indigo-500/40 bg-indigo-500/10 text-indigo-400'
+          : 'border-indigo-500/35 bg-indigo-500/10 text-indigo-700',
+      },
+      '#service': {
+        badgeBg: 'bg-indigo-600 text-white',
+        activeNav: isDarkMode
+          ? 'border-indigo-500/40 bg-indigo-500/10 text-indigo-400'
+          : 'border-indigo-500/35 bg-indigo-500/10 text-indigo-700',
+      },
       '#projects': {
         badgeBg: 'bg-amber-600 text-white',
         activeNav: isDarkMode
@@ -180,6 +215,17 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
             <path d="m18 16 4-4-4-4" />
             <path d="m6 8-4 4 4 4" />
             <path d="m14.5 4-5 16" />
+          </>
+        );
+        break;
+
+      case '#services':
+      case '#service':
+        icon = (
+          <>
+            <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+            <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+            <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
           </>
         );
         break;
@@ -267,7 +313,7 @@ const Header = ({ lang, toggleLanguage, isDarkMode, toggleTheme, t }) => {
                   key={link.name}
                   href={link.href}
                   onClick={() => setActiveSection(link.href)}
-                  className={`flex items-center gap-2.5 text-[15px] font-semibold px-3.5 py-2 rounded-xl border cursor-pointer select-none transition-colors duration-200 ${
+                  className={`flex items-center gap-2 text-[14.5px] font-semibold px-3 py-2 rounded-xl border cursor-pointer select-none transition-colors duration-200 ${
                     isActive
                       ? `${style.activeNav} shadow-xs`
                       : isDarkMode

@@ -12,6 +12,7 @@ import Loader from './components/Loader';
 // Sections
 import About from './sections/About';
 import Skills from './sections/Skills';
+import Service from './sections/service';
 import EducationExperience from './sections/EducationExperience';
 import Projects from './sections/Projects';
 import Contact from './sections/Contact';
@@ -108,6 +109,10 @@ function App() {
 
           <section id="skills">
             <Skills t={t} isDarkMode={isDarkMode} lang={lang} />
+          </section>
+
+          <section id="services">
+            <Service t={t} isDarkMode={isDarkMode} lang={lang} />
           </section>
 
           <section id="experience">
