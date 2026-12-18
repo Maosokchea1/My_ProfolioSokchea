@@ -4,6 +4,7 @@ import dashboardImg from '../assets/icons/image.png';
 import saleMovieImg from '../assets/Coming Soon/Sale_Moviec.png';
 import websiteSchoolImg from '../assets/Already/School.png';
 import SaleShopImg from '../assets/Already/Sale_Shop.png';
+import typingImg from '../assets/Already/Typing.png';
 
 const Projects = ({ t, isDarkMode }) => {
   const iconProps = {
@@ -16,6 +17,21 @@ const Projects = ({ t, isDarkMode }) => {
   };
 
   const defaultProjects = [
+    {
+      title: 'Typing Cambodia',
+      description:
+        'A bilingual Khmer and English typing practice and challenge platform with leaderboard, lesson management, and admin console.',
+      imageUrl: typingImg,
+      tags: [
+        { name: 'React', url: 'https://react.dev' },
+        { name: 'Tailwind CSS', url: 'https://tailwindcss.com' },
+        { name: 'FastAPI', url: 'https://fastapi.tiangolo.com/' },
+        { name: 'Python', url: 'https://www.python.org' },
+        { name: 'PostgreSQL', url: 'https://www.postgresql.org' },
+      ],
+      github: 'https://github.com/SOKCHEA123/Website_Typing',
+      live: 'https://website-typing-mocha.vercel.app',
+    },
     {
       title: 'Coffice Phnom Penh',
       description:
