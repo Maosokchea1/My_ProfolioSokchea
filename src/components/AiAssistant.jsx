@@ -192,13 +192,13 @@ const AiAssistant = ({ lang, isDarkMode }) => {
 
   const content = {
     km: {
-      title: 'ជំនួយការ AI ផ្ទាល់ខ្លួនរបស់ Sokchea',
-      subtitle: 'ត្រៀមខ្លួនជួយឆ្លើយសំណួរអំពីជំនាញ គម្រោង និងបទពិសោធន៍',
-      statusBadge: 'កំពុងដំណើរការ • AI Smart Guide',
+      title: 'Sokchea AI',
+      subtitle: 'ជំនួយការ AI ផ្ទាល់ខ្លួនរបស់ Mao Sokchea',
+      statusBadge: 'កំពុងដំណើរការ • Sokchea AI',
       placeholder: 'សរសេរសំណួររបស់អ្នកអំពីជំនាញ គម្រោង ឬការទាក់ទង...',
       clearChat: 'សម្អាតសារ',
       welcome:
-        'សួស្តី! ខ្ញុំជាជំនួយការ AI របស់ Mao Sokchea។ ខ្ញុំអាចជួយណែនាំអ្នកលម្អិតអំពីជំនាញសរសេរកូដ Backend API (Python FastAPI, Laravel), Frontend (React, Tailwind CSS), ប្រព័ន្ធមូលដ្ឋានទិន្នន័យ (PostgreSQL, MySQL, SQL Server, Oracle) ក៏ដូចជាគម្រោងជាក់ស្តែងដែលគាត់បានបង្កើត និងរបៀបទាក់ទងធ្វើការជាមួយគាត់។ តើអ្នកចង់ចាប់ផ្តើមសួរពីចំណុចណាដែរ?',
+        'សួស្តី! ខ្ញុំបាទឈ្មោះ Sokchea AI ជាជំនួយការ AI ផ្ទាល់ខ្លួនរបស់ Mao Sokchea។ ខ្ញុំអាចជួយណែនាំអ្នកលម្អិតអំពីជំនាញសរសេរកូដ Backend API (Python FastAPI, Laravel), Frontend (React, Tailwind CSS), ប្រព័ន្ធមូលដ្ឋានទិន្នន័យ (PostgreSQL, MySQL, SQL Server, Oracle) ក៏ដូចជាគម្រោងជាក់ស្តែងដែលគាត់បានបង្កើត និងរបៀបទាក់ទងធ្វើការជាមួយគាត់។ តើអ្នកចង់ចាប់ផ្តើមសួរពីចំណុចណាដែរ?',
       suggestions: [
         'តើគាត់មានជំនាញ និងបច្ចេកវិទ្យាអ្វីខ្លះ?',
         'បង្ហាញគម្រោងលេចធ្លោ និងប្រព័ន្ធដែលគាត់បានសាងសង់',
@@ -206,13 +206,13 @@ const AiAssistant = ({ lang, isDarkMode }) => {
       ],
     },
     en: {
-      title: "Mao Sokchea's AI Assistant",
-      subtitle: 'Detailed guide to skills, full-stack projects & experience',
-      statusBadge: 'Online • Smart Portfolio Guide',
+      title: 'Sokchea AI',
+      subtitle: "Mao Sokchea's Personal AI Assistant",
+      statusBadge: 'Online • Sokchea AI',
       placeholder: 'Ask about skills, backend/frontend stack, projects, or contact...',
       clearChat: 'Clear chat',
       welcome:
-        "Hello and welcome! I'm Mao Sokchea's AI Assistant. I can give you a thorough overview of his Backend API development (Python FastAPI, Laravel), Frontend engineering (React, Tailwind CSS), relational & NoSQL databases (PostgreSQL, MySQL, SQL Server, Oracle), real-world projects he has built, and how to connect with him. What would you like to explore first?",
+        "Hello! My name is Sokchea AI, Mao Sokchea's personal AI Assistant. I can give you a thorough overview of his Backend API development (Python FastAPI, Laravel), Frontend engineering (React, Tailwind CSS), relational databases (PostgreSQL, MySQL, SQL Server, Oracle), real-world projects he has built, and how to connect with him. What would you like to explore first?",
       suggestions: [
         'What are his core skills and tech stack?',
         'Tell me about his major projects & systems',
@@ -272,8 +272,8 @@ const AiAssistant = ({ lang, isDarkMode }) => {
     }
 
     return isKhmer
-      ? 'អរគុណសម្រាប់សំណួរដ៏ល្អនេះ! ប្រសិនបើអ្នកចង់ដឹងកាន់តែជ្រៅ អ្នកអាចសួរអំពី៖ ជំនាញ និងបច្ចេកវិទ្យា (Backend / Frontend / Database), គម្រោងជាក់ស្តែងដែលគាត់បានធ្វើ, ឬ វិធីទាក់ទងផ្ទាល់ទៅកាន់ Mao Sokchea។'
-      : 'Thanks for your question! If you would like more details, feel free to ask about his technical stack (Backend, Frontend, Databases), real-world projects he has built, or ways to contact Mao Sokchea directly.';
+      ? 'អរគុណសម្រាប់សំណួរដ៏ល្អនេះ! ខ្ញុំបាទ Sokchea AI រីករាយឆ្លើយ។ ប្រសិនបើអ្នកចង់ដឹងកាន់តែជ្រៅ អ្នកអាចសួរអំពី៖ ជំនាញ និងបច្ចេកវិទ្យា (Backend / Frontend / Database), គម្រោងជាក់ស្តែងដែលគាត់បានធ្វើ, ឬ វិធីទាក់ទងផ្ទាល់ទៅកាន់ Mao Sokchea។'
+      : "Thanks for your question! I'm Sokchea AI and happy to help. If you'd like more details, feel free to ask about his technical stack (Backend, Frontend, Databases), real-world projects he has built, or ways to contact Mao Sokchea directly.";
   };
 
   const handleSend = async (customText = null) => {
@@ -344,7 +344,7 @@ const AiAssistant = ({ lang, isDarkMode }) => {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 className="w-7 h-7 rounded-lg bg-zinc-900/40 hover:bg-zinc-900/60 text-white flex items-center justify-center transition-colors cursor-pointer"
-                aria-label="Close AI Assistant"
+                aria-label="Close Sokchea AI"
               >
                 <CloseIcon className="w-4 h-4 text-white" />
               </button>
@@ -395,8 +395,8 @@ const AiAssistant = ({ lang, isDarkMode }) => {
                 </span>
                 <span>
                   {isKhmer
-                    ? 'ជំនួយការ AI កំពុងរៀបចំចម្លើយលម្អិត...'
-                    : 'AI Assistant is preparing a detailed answer...'}
+                    ? 'Sokchea AI កំពុងរៀបចំចម្លើយលម្អិត...'
+                    : 'Sokchea AI is preparing a detailed answer...'}
                 </span>
               </div>
             )}
@@ -476,7 +476,7 @@ const AiAssistant = ({ lang, isDarkMode }) => {
           <AiAvatar size="sm" isDarkMode={isDarkMode} />
         )}
         <span className="text-xs sm:text-sm font-medium text-white">
-          {isOpen ? (isKhmer ? 'បិទជំនួយការ' : 'Close Assistant') : 'AI Assistant'}
+          {isOpen ? (isKhmer ? 'បិទ Sokchea AI' : 'Close Sokchea AI') : 'Sokchea AI'}
         </span>
       </button>
     </div>
